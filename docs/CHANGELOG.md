@@ -1,5 +1,27 @@
 # 📜 Changelog
 
+## [Build 41 - OriginOS 7 & Modular Architecture Safe Edition] - 2026-11-28
+
+### Architecture & Refactoring
+- **Modular Codebase Separation:** Tách toàn bộ kiến trúc nguyên khối `Neo10UniversalUnlock.java` thành 9 module chuyên biệt độc lập:
+  - `Neo10UniversalUnlockState`: Quản lý trạng thái, hằng số, cờ config.
+  - `Neo10UniversalUnlockHelpers`: Tiện ích hook, reflection an toàn, logging.
+  - `Neo10UniversalUnlockFeatures`: Mở khóa tính năng game, bypass device whitelist, camera, Iris filter.
+  - `Neo10UniversalUnlockHud`: Floating HUD đo FPS thực tế thời gian thực, dọn dẹp chuỗi giả lập 144.
+  - `Neo10UniversalUnlockMemc`: Điều khiển bộ nội suy khung hình MEMC phần cứng Q2 (NT72325).
+  - `Neo10UniversalUnlockPerf`: Cấu hình hiệu năng, CPU/GPU burst, power policy.
+  - `Neo10UniversalUnlockVsr`: Siêu phân giải Super Resolution / VSR.
+  - `Neo10UniversalUnlockThermalTouch`: Bypass bóp xung nhiệt độ và nâng cao độ nhạy cảm ứng (Touch Rate 180-360Hz).
+  - `Neo10UniversalUnlockGameWatch`: Tương thích tiến trình theo dõi GameWatch OS 7.
+
+### Fixed & Optimized
+- **OriginOS 7 Support:** Tương thích hoàn chỉnh với `com.vivo.gamecube` v14/v15 và `com.vivo.gamewatch` v25 trên Snapdragon 8 Gen 3.
+- **GameWatch FramePacing Fix:** Loại bỏ hook gây khóa 48 FPS của các bản build thử nghiệm (42-45), đưa thiết bị về cấu hình chuẩn ổn định Safe 41.
+- **Q2 Display Chip MEMC Investigation:** Phân tích sâu chip hiển thị Novatek NT72325 (Q2.0) - xác định nguyên nhân MEMC không hoạt động khi game có menu overlay / SurfaceView thứ 2 đè lên (phần cứng Q2 chỉ nội suy trên 1 SurfaceView chính z:0).
+- **Clean Real-Time HUD:** Hiển thị FPS thực tế của màn hình và game, không chèn chuỗi giả.
+
+---
+
 ## [Build 27 - Safe Neo 10 Edition] - 2026-10-30
 
 ### Fixed
